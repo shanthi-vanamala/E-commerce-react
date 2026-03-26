@@ -1,0 +1,62 @@
+import React from "react";
+
+function Navbar({ setPage, cart }) {
+  return (
+    <nav
+      style={{
+        position: "fixed",
+        top: 0,
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "99%",               // ✅ slightly wider than before
+        maxWidth: "2500px",
+        zIndex: 1000,
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "14px 20px",       // keep current vertical padding
+        background: "black",
+        color: "white",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
+      }}
+    >
+      <h2 style={{ margin: 0, fontSize: "20px" }}>MyShop</h2>
+
+      <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+        <span onClick={() => setPage("home")} style={{ cursor: "pointer" }}>
+          Home
+        </span>
+
+        <span onClick={() => setPage("about")} style={{ cursor: "pointer" }}>
+          About
+        </span>
+
+        <span
+          onClick={() => setPage("cart")}
+          style={{ position: "relative", cursor: "pointer", fontSize: "20px" }}
+        >
+          🛒
+          {cart.length > 0 && (
+            <span
+              style={{
+                position: "absolute",
+                top: "-6px",
+                right: "-8px",
+                background: "red",
+                color: "white",
+                borderRadius: "50%",
+                padding: "2px 5px",
+                fontSize: "12px",
+                fontWeight: "bold",
+              }}
+            >
+              {cart.length}
+            </span>
+          )}
+        </span>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
